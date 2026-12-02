@@ -30,7 +30,7 @@
 | src/validationLogging/validationSummariser.py |       21 |        0 |    100% |           |
 | src/xmlChecks/\_\_init\_\_.py                 |        0 |        0 |    100% |           |
 | src/xmlChecks/actorRefsCheck.py               |       25 |        0 |    100% |           |
-| src/xmlChecks/bbcTimingXmlCheck.py            |      204 |       10 |     95% |105, 242, 280, 284-287, 392, 572-574 |
+| src/xmlChecks/bbcTimingXmlCheck.py            |      203 |       10 |     95% |104, 241, 279, 283-286, 391, 571-573 |
 | src/xmlChecks/bodyXmlCheck.py                 |       31 |        0 |    100% |           |
 | src/xmlChecks/copyrightCheck.py               |       24 |        0 |    100% |           |
 | src/xmlChecks/daptLangCheck.py                |       44 |        0 |    100% |           |
@@ -73,7 +73,7 @@
 | test/test\_regionRefsCheck.py                 |      135 |        0 |    100% |           |
 | test/test\_styleAttribs.py                    |      110 |        0 |    100% |           |
 | test/test\_styleRefsCheck.py                  |      294 |        0 |    100% |           |
-| test/test\_time\_expressions.py               |       49 |        0 |    100% |           |
+| test/test\_time\_expressions.py               |       54 |        0 |    100% |           |
 | test/test\_ttXmlCheck.py                      |      243 |        0 |    100% |           |
 | test/test\_ttmRoleCheck.py                    |       34 |        0 |    100% |           |
 | test/test\_validation.py                      |       50 |        0 |    100% |           |
@@ -81,7 +81,7 @@
 | test/test\_xmlIdCheck.py                      |       80 |        0 |    100% |           |
 | test/test\_xmlStructureCheck.py               |       81 |        0 |    100% |           |
 | test/test\_xmlUtils.py                        |       23 |        0 |    100% |           |
-| **TOTAL**                                     | **4703** |  **141** | **97%** |           |
+| **TOTAL**                                     | **4707** |  **141** | **97%** |           |
 
 
 ## Setup coverage badge
