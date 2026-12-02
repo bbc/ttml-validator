@@ -79,3 +79,11 @@ class TestTimeExpressionHandlers(unittest.TestCase):
         self.assertTrue(tm.usesFrames(time_expression=time_expression))
         self.assertFalse(tm.usesTicks(time_expression=time_expression))
         self.assertAlmostEqual(seconds, 5025.04, 3)
+
+    def testInvalidTimeExpression(self):
+        tm = TimeExpressionHandler()
+        time_expression = '00:00:3.372'
+        with self.assertRaises(
+                expected_exception=ValueError,
+                msg='00:00:3.372 is not a recognised time expression'):
+            tm.seconds(time_value=time_expression)
