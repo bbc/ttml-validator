@@ -14,7 +14,6 @@ from .ttmlUtils import ns_ttml
 from src.timeExpression import TimeExpressionHandler
 from src.styleAttribs import two_percent_vals_regex
 from operator import itemgetter
-import traceback
 
 timing_attr_keys = [
     'begin',
@@ -573,11 +572,8 @@ class bbcTimingCheck(XmlCheck):
             valid = False
             validation_results.error(
                 location='body element or descendants',
-                message='Exception encountered while trying to compute times:'
-                        ' {}, trace: {}'
-                        .format(
-                            str(e),
-                            ''.join(traceback.format_exception(e))),
+                message=f'Exception encountered while trying to compute times:'
+                        f' {str(e)}',
                 code=ValidationCode.ttml_document_timing
             )
 
