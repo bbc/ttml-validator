@@ -14,7 +14,6 @@ from .ttmlUtils import ns_ttml
 from src.timeExpression import TimeExpressionHandler
 from src.styleAttribs import two_percent_vals_regex
 from operator import itemgetter
-import traceback
 
 timing_attr_keys = [
     'begin',
