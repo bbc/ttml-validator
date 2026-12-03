@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path('../').resolve()))
 project = 'ttml-validator'
 copyright = '2025, British Broadcasting Corporation'
 author = 'Nigel Megitt'
-version = release = '0.1.0'
+version = release = '0.1.1'
 
 # -- General configuration ------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -82,7 +82,10 @@ html_static_path = ['_static']
 
 html_context = {
     'current_version': version,
-    'versions': [["0.1.0", "link to 0.1.0"], ["dev", "link to dev"]],
+    'versions': [
+        ["0.1.1", "link to 0.1.1"],
+        ["0.1.0", "link to 0.1.0"],
+        ["dev", "link to dev"]],
     'current_language': 'en',
     # 'languages': [["en", "link to en"]]  # not supporting languages
 }

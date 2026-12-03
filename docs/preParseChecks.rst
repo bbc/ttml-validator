@@ -47,3 +47,13 @@ input bytes, for example to replace the encoding declaration. This could
 feasibly produce unexpected results if the XML parser attempts to decode the
 contents as something other than UTF-8 after the ``BadEncodingCheck`` has
 re-encoded the document as UTF-8.
+
+It also checks for namespace prefix declarations on elements that are not the
+root element, and if it finds any, issues a warning. This is because we consider
+this to be the type of formally correct and acceptable edge case that may
+nevertheless be poorly tested in implementations, and could therefore result in
+unexpected behaviour. It is also intended to allow detection of regressions in
+authoring systems, for example where an element in the TTML namespace is
+inserted into the document and defines its own prefix when the document already
+has a prefix declared for that namespace, instead of reusing the existing
+prefix.
