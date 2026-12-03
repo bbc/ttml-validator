@@ -21,6 +21,7 @@ ValidationCode = Enum(
     xml_xsd
     xml_id_unique
     xml_id_unqualified
+    xml_non_root_namespace_prefix_declaration
     xml_root_element
     xml_tt_namespace
     dapt_document_validity

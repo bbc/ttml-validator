@@ -30,7 +30,9 @@ class XmlStructureCheck(PreParseCheck):
         entityDeclarationsFound = False
         xmlDeclFound = False
         doctypeFound = False
+        namespacePrefixDecls = {}
         externalDtd = None
+        isRootElement = True
 
         def entityDeclHandler(
                 entityName: str,
@@ -74,15 +76,42 @@ class XmlStructureCheck(PreParseCheck):
             externalDtd = systemId
             return
 
+        def namespaceDeclStartHandler(
+                prefix: str | None,
+                uri: str) -> None:
+            logging.info(
+                msg=f'Namespace declaration for prefix '
+                f'"{prefix}" to uri "{uri}"'
+            )
+            nonlocal namespacePrefixDecls
+            namespacePrefixDecls[prefix] = uri
+            return
+
+        def elementStartHandler(name, attributes):
+            nonlocal validation_results, isRootElement, namespacePrefixDecls
+            if namespacePrefixDecls and not isRootElement:
+                for prefix, uri in namespacePrefixDecls.items():
+                    validation_results.warn(
+                        location=f'Element {name}',
+                        message=f'Namespace prefix declaration found outside '
+                        f'root element, mapping {prefix} to {uri}',
+                        code=ValidationCode.xml_non_root_namespace_prefix_declaration
+                    )
+            namespacePrefixDecls.clear()
+            isRootElement = False
+            return
+
         valid = True
 
-        parser = ParserCreate()
+        parser = ParserCreate(namespace_separator=' ')
         parser.StartDoctypeDeclHandler = doctypeHandler
         parser.EntityDeclHandler = entityDeclHandler
         parser.XmlDeclHandler = xmlDeclHandler
+        parser.StartNamespaceDeclHandler = namespaceDeclStartHandler
+        parser.StartElementHandler = elementStartHandler
 
         try:
-            parser.Parse(input)
+            parser.Parse(input, True)
         except ExpatError as xe:
             valid = False
             validation_results.error(

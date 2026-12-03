@@ -46,6 +46,7 @@ class XmlPassChecker(ValidationPassChecker):
 
 class TtmlPassChecker(ValidationPassChecker):
     _check_codes: list[ValidationCode] = [
+        ValidationCode.xml_non_root_namespace_prefix_declaration,
         ValidationCode.xml_root_element,
         ValidationCode.xml_tt_namespace,
         ValidationCode.ttml_idref_element_applicability,

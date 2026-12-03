@@ -455,3 +455,63 @@ class testXmlStructureCheck(unittest.TestCase):
                 code=ValidationCode.xml_entity_decl
             )
         ])
+
+    def test_non_root_ttml_namespace_decl(self):
+        stimulus = b'''<?xml version="1.0" encoding="UTF-8"?>
+<tt xmlns="http://www.w3.org/ns/ttml"
+    xmlns:ttm="http://www.w3.org/ns/ttml#metadata"
+    xmlns:ttp="http://www.w3.org/ns/ttml#parameter"
+    ttp:cellResolution="40 24"
+    xml:lang="en">
+    <body>
+        <div xml:id="d1" xmlns:foo="bar">
+            <tt:p xmlns:tt="http://www.w3.org/ns/ttml">
+            Unnecessary namespace prefix declaration
+            </tt:p>
+        </div>
+    </body>
+</tt>
+'''
+        xmlStructureCheck = XmlStructureCheck()
+        vr = ValidationLogger()
+
+        valid, result = xmlStructureCheck.run(
+            input=stimulus,
+            validation_results=vr
+        )
+
+        self.assertEqual(stimulus, result)
+        self.assertTrue(valid)
+        print(vr)
+        self.assertListEqual(vr, [
+            ValidationResult(
+                status=WARN,
+                location='Element http://www.w3.org/ns/ttml div',
+                message='Namespace prefix declaration found outside root '
+                'element, mapping foo to bar',
+                code=ValidationCode.xml_non_root_namespace_prefix_declaration),
+            ValidationResult(
+                status=WARN,
+                location='Element http://www.w3.org/ns/ttml p',
+                message='Namespace prefix declaration found outside root '
+                'element, mapping tt to http://www.w3.org/ns/ttml',
+                code=ValidationCode.xml_non_root_namespace_prefix_declaration),
+            ValidationResult(
+                status=GOOD,
+                location='XML prolog',
+                message='XML Prolog declares UTF-8 encoding',
+                code=ValidationCode.xml_encoding_decl
+            ),
+            ValidationResult(
+                status=GOOD,
+                location='XML Document Type Declaration',
+                message='No Document Type Declarations found',
+                code=ValidationCode.xml_dtd
+            ),
+            ValidationResult(
+                status=GOOD,
+                location='XML Document Type',
+                message='No XML Entity declarations found',
+                code=ValidationCode.xml_entity_decl
+            )
+        ])
