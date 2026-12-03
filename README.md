@@ -11,7 +11,7 @@
 | src/constraintSets/daptConstraints.py         |       54 |        2 |     96% |  155, 219 |
 | src/preParseChecks/\_\_init\_\_.py            |        0 |        0 |    100% |           |
 | src/preParseChecks/preParseCheck.py           |       68 |        5 |     93% |19, 98-104, 128-129 |
-| src/preParseChecks/xmlStructureCheck.py       |       53 |        0 |    100% |           |
+| src/preParseChecks/xmlStructureCheck.py       |       68 |        0 |    100% |           |
 | src/registries/\_\_init\_\_.py                |        0 |        0 |    100% |           |
 | src/registries/contentDescriptorRegistry.py   |        3 |        0 |    100% |           |
 | src/registries/daptmDescTypeRegistry.py       |        3 |        0 |    100% |           |
@@ -79,9 +79,9 @@
 | test/test\_validation.py                      |       50 |        0 |    100% |           |
 | test/test\_xmlCheck.py                        |       56 |        0 |    100% |           |
 | test/test\_xmlIdCheck.py                      |       80 |        0 |    100% |           |
-| test/test\_xmlStructureCheck.py               |       81 |        0 |    100% |           |
+| test/test\_xmlStructureCheck.py               |       90 |        0 |    100% |           |
 | test/test\_xmlUtils.py                        |       23 |        0 |    100% |           |
-| **TOTAL**                                     | **4707** |  **141** | **97%** |           |
+| **TOTAL**                                     | **4731** |  **141** | **97%** |           |
 
 
 ## Setup coverage badge
