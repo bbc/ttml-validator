@@ -387,6 +387,24 @@ class testXmlStructureCheck(unittest.TestCase):
         print('\n'+('\n'.join([v.asString() for v in vr])))
         self.assertListEqual(vr, [
             ValidationResult(
+                status=WARN,
+                location='Element http://www.w3.org/ns/ttml body',
+                message='Namespace prefix declaration found outside root '
+                'element, mapping None to http://www.w3.org/ns/ttml',
+                code=ValidationCode.xml_non_root_namespace_prefix_declaration),
+            ValidationResult(
+                status=WARN,
+                location='Element http://www.w3.org/ns/ttml div',
+                message='Namespace prefix declaration found outside root '
+                'element, mapping None to http://www.w3.org/ns/ttml',
+                code=ValidationCode.xml_non_root_namespace_prefix_declaration),
+            ValidationResult(
+                status=WARN,
+                location='Element http://www.w3.org/ns/ttml p',
+                message='Namespace prefix declaration found outside root '
+                'element, mapping None to http://www.w3.org/ns/ttml',
+                code=ValidationCode.xml_non_root_namespace_prefix_declaration),
+            ValidationResult(
                 status=GOOD,
                 location='XML prolog',
                 message='XML Prolog declares UTF-8 encoding',
