@@ -497,9 +497,11 @@ class bbcTimingCheck(XmlCheck):
         if body_el is None:
             body_el = input.find('./{*}body')
         if body_el is None:
-            validation_results.skip(
+            # A document without a body is permitted, e.g. for an empty
+            # segment, and has no timed content to check.
+            validation_results.info(
                 location='{} element'.format(input.tag),
-                message='No body element found, skipping timing tests',
+                message='No body element found, no timed content to check',
                 code=ValidationCode.ttml_document_timing
             )
             return valid

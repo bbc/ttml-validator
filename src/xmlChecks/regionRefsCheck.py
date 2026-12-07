@@ -316,7 +316,7 @@ class regionRefsXmlCheck(XmlCheck):
             context.get('root_ns', ns_ttml)
         body_el_tag = make_qname(tt_ns, 'body')
         bodies = [el for el in input if el.tag == body_el_tag]
-        if len(bodies) != 1:
+        if len(bodies) > 1:
             validation_results.skip(
                 location='{}/{}'.format(input.tag, body_el_tag),
                 message='Found {} body elements, expected 1; '
@@ -327,19 +327,21 @@ class regionRefsXmlCheck(XmlCheck):
             )
             skip = True
         else:
-            body_el = bodies[0]
-
+            # A document without a body is permitted, e.g. for an empty
+            # segment: it references no regions, but the region elements
+            # in the head still need checking.
             valid_refs = {}
             dropped_refs = {}
             no_region_ps = []
             el_to_region_id_map = {}
-            self._gather_region_refs(
-                input=body_el,
-                parent_region_ref='',
-                valid_refs=valid_refs,
-                dropped_refs=dropped_refs,
-                no_region_ps=no_region_ps,
-                el_to_region_id_map=el_to_region_id_map)
+            if len(bodies) == 1:
+                self._gather_region_refs(
+                    input=bodies[0],
+                    parent_region_ref='',
+                    valid_refs=valid_refs,
+                    dropped_refs=dropped_refs,
+                    no_region_ps=no_region_ps,
+                    el_to_region_id_map=el_to_region_id_map)
 
             context['elements_to_region_id_map'] = el_to_region_id_map
 
