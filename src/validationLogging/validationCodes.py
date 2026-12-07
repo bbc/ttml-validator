@@ -43,6 +43,7 @@ ValidationCode = Enum(
     ebuttd_p_xml_id_constraint
     ebuttd_empty_body_constraint
     ebuttd_empty_div_constraint
+    ebuttd_empty_document
     ebuttd_head_element_constraint
     ebuttd_layout_element_constraint
     ebuttd_multiRowAlign

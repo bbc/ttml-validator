@@ -495,7 +495,7 @@ class styleRefsXmlCheck(XmlCheck):
                 context.get('root_ns', ns_ttml)
             body_el_tag = make_qname(tt_ns, 'body')
             bodies = [el for el in input if el.tag == body_el_tag]
-            if len(bodies) != 1:
+            if len(bodies) > 1:
                 validation_results.error(
                     location='{}/{}'.format(input.tag, body_el_tag),
                     message='Found {} body elements, expected 1'.format(
@@ -503,7 +503,8 @@ class styleRefsXmlCheck(XmlCheck):
                     code=ValidationCode.ttml_element_body
                 )
                 valid = False
-            else:
+            elif len(bodies) == 1:
+                # A document without a body has no content to style.
                 body_el = bodies[0]
 
                 valid &= self._check_styles(

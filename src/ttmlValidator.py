@@ -13,6 +13,7 @@ from src.validationLogging.validationLogger import ValidationLogger
 from src.constraintSets import constraintSet
 from src.constraintSets.bbcConstraints import BbcSubtitleConstraintSet
 from src.constraintSets.daptConstraints import DaptConstraintSet
+from src.xmlChecks.ttXmlCheck import is_empty_document
 from pathlib import Path
 
 logging.getLogger().setLevel(logging.INFO)
@@ -136,6 +137,9 @@ def validate_ttml(args) -> int:
             code=ValidationCode.xml_parse
         )
     if root is not None:
+        empty_document_checks = constraints.emptyDocumentXmlChecks()
+        if empty_document_checks is not None and is_empty_document(root):
+            xmlChecks = empty_document_checks
         for xml_check in xmlChecks:
             current_check_name = ''
             try:

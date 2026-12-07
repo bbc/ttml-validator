@@ -109,6 +109,7 @@ class EbuttdPassChecker(ValidationPassChecker):
         ValidationCode.ebuttd_p_xml_id_constraint,
         ValidationCode.ebuttd_empty_body_constraint,
         ValidationCode.ebuttd_empty_div_constraint,
+        ValidationCode.ebuttd_empty_document,
         ValidationCode.ebuttd_head_element_constraint,
         ValidationCode.ebuttd_layout_element_constraint,
         ValidationCode.ebuttd_multiRowAlign,
