@@ -10,7 +10,8 @@ from src.preParseChecks.xmlStructureCheck import XmlStructureCheck
 from src.schemas.ebuttdSchema import EBUTTDSchema
 from src.xmlChecks.xsdValidator import xsdValidator
 from src.xmlChecks.ttXmlCheck import timeBaseCheck, \
-    ttTagAndNamespaceCheck, activeAreaCheck, cellResolutionCheck
+    ttTagAndNamespaceCheck, activeAreaCheck, cellResolutionCheck, \
+    emptyDocumentCheck
 from src.xmlChecks.copyrightCheck import copyrightCheck
 from src.xmlChecks.stylingCheck import stylingCheck
 from src.xmlChecks.layoutCheck import layoutCheck
@@ -96,6 +97,15 @@ class BbcSubtitleConstraintSet(ConstraintSet):
                 segment_dur=segment_dur,
                 segment_relative_timing=segment_relative_timing)
             )
+
+    def emptyDocumentXmlChecks(self) -> list[XmlCheck]:
+        # EBU Tech 3381 defines an empty document, without the head and
+        # ttp:timeBase that EBU-TT-D otherwise requires, for segments
+        # that contain no subtitles.
+        return [
+            ttTagAndNamespaceCheck(),
+            emptyDocumentCheck(),
+        ]
 
     @staticmethod
     def summarise(validation_results: ValidationLogger) -> tuple[int, int]:

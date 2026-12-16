@@ -13,6 +13,66 @@ from .ttmlUtils import ns_ttml
 import re
 
 
+_xml_lang_attr = '{http://www.w3.org/XML/1998/namespace}lang'
+
+
+def is_empty_document(tt: Element) -> bool:
+    """Whether `tt` is the empty document defined by EBU Tech 3381.
+
+    EBU Tech 3381 defines the document to use for an ISOBMFF sample
+    that has no subtitles as
+    ``<tt xml:lang="" xmlns="http://www.w3.org/ns/ttml" />``,
+    i.e. a ``tt`` element with an ``xml:lang`` attribute (TTML requires
+    one on ``tt``), no other attributes and no content. Any language
+    value is accepted.
+
+    >>> from xml.etree.ElementTree import fromstring
+    >>> is_empty_document(fromstring(
+    ...     '<tt xml:lang="" xmlns="http://www.w3.org/ns/ttml"/>'))
+    True
+    >>> is_empty_document(fromstring(
+    ...     '<tt xml:lang="" xmlns="http://www.w3.org/ns/ttml"><head/></tt>'))
+    False
+    >>> is_empty_document(fromstring('<tt xmlns="http://www.w3.org/ns/ttml"/>'))
+    False
+    """
+    return (
+        tt.tag == make_qname(ns_ttml, 'tt')
+        and len(tt) == 0
+        and (tt.text is None or tt.text.strip() == '')
+        and set(tt.attrib.keys()) == {_xml_lang_attr}
+    )
+
+
+class emptyDocumentCheck(XmlCheck):
+    """Reports a document that is the EBU Tech 3381 empty document.
+
+    Use it in place of the usual checks, which would otherwise require a
+    ``head`` element and a ``ttp:timeBase`` attribute.
+    """
+
+    def run(
+            self,
+            input: Element,
+            context: dict,
+            validation_results: ValidationLogger) -> bool:
+        if not is_empty_document(input):
+            validation_results.error(
+                location=input.tag,
+                message='Document is not the empty document defined in '
+                        'EBU Tech 3381',
+                code=ValidationCode.ebuttd_empty_document
+            )
+            return False
+        validation_results.good(
+            location=input.tag,
+            message='Document is the empty document defined in '
+                    'EBU Tech 3381',
+            code=ValidationCode.ebuttd_empty_document
+        )
+        return True
+
+
 class ttTagAndNamespaceCheck(XmlCheck):
     def run(
             self,

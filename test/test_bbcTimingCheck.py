@@ -648,9 +648,9 @@ class testBbcTimingXmlCheck(unittest.TestCase):
         self.assertTrue(valid)
         expected_validation_results = [
             ValidationResult(
-                status=SKIP,
+                status=INFO,
                 location='{http://www.w3.org/ns/ttml}tt element',
-                message='No body element found, skipping timing tests',
+                message='No body element found, no timed content to check',
                 code=ValidationCode.ttml_document_timing
             ),
         ]

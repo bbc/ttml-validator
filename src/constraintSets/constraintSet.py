@@ -18,6 +18,13 @@ class ConstraintSet(metaclass=ABCMeta):
     def xmlChecks(self) -> list[XmlCheck]:
         return self._xmlChecks
 
+    def emptyDocumentXmlChecks(self) -> list[XmlCheck] | None:
+        """Checks to run in place of `xmlChecks` on an empty document.
+
+        None means that empty documents get no special treatment.
+        """
+        return None
+
     @staticmethod
     @abstractmethod
     def summarise(validation_results: ValidationLogger) -> tuple[int, int]:
