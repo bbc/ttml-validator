@@ -15,7 +15,7 @@
   <xs:complexType name="metadata.eltype">
     <xs:sequence>
       <xs:choice minOccurs="0" maxOccurs="unbounded">
-        <xs:group ref="tt:Data.class"/>
+        <!-- <xs:group ref="tt:Data.class"/> #data is prohibited in DAPT -->
         <xs:any namespace="##other" processContents="lax"/>
       </xs:choice>
     </xs:sequence>
