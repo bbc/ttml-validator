@@ -86,8 +86,8 @@
     <xs:sequence>
       <xs:group ref="tt:Metadata.class" minOccurs="0" maxOccurs="unbounded"/>
       <xs:choice minOccurs="0" maxOccurs="1">
-        <xs:element ref="tt:chunk" minOccurs="1" maxOccurs="unbounded"/>
-        <!-- <xs:element ref="tt:source" minOccurs="1" maxOccurs="unbounded"/> source element child of data is prohibited in DAPT -->
+        <!-- <xs:element ref="tt:chunk" minOccurs="1" maxOccurs="unbounded"/> #chunk is prohibited in DAPT -->
+        <xs:element ref="tt:source" minOccurs="1" maxOccurs="unbounded"/>
       </xs:choice>
     </xs:sequence>
     <xs:attributeGroup ref="tt:data.attlist"/>
@@ -116,13 +116,13 @@
   <xs:complexType name="source.eltype">
     <xs:sequence>
       <xs:group ref="tt:Metadata.class" minOccurs="0" maxOccurs="unbounded"/>
-      <xs:element ref="tt:data" minOccurs="0" maxOccurs="1"/>
+      <!-- <xs:element ref="tt:data" minOccurs="0" maxOccurs="1"/> #data is prohibited in DAPT -->
     </xs:sequence>
     <xs:attributeGroup ref="tt:source.attlist"/>
   </xs:complexType>
   <xs:element name="audio" type="tt:audio.eltype"/>
-  <xs:element name="chunk" type="tt:chunk.eltype"/>
-  <xs:element name="data" type="tt:data.eltype"/>
+  <!-- <xs:element name="chunk" type="tt:chunk.eltype"/> #chunk is prohibited in DAPT -->
+  <!-- <xs:element name="data" type="tt:data.eltype"/> #data is prohibited in DAPT -->
   <xs:element name="font" type="tt:font.eltype"/>
   <xs:element name="image" type="tt:image.eltype"/>
   <xs:element name="resources" type="tt:resources.eltype"/>
@@ -134,7 +134,7 @@
   </xs:group>
   <xs:group name="Data.class">
     <xs:choice>
-      <xs:element ref="tt:data"/>
+      <!-- <xs:element ref="tt:data"/> #data is prohibited in DAPT -->
     </xs:choice>
   </xs:group>
   <xs:group name="Font.class">
